@@ -1,0 +1,156 @@
+name: Website QA scans
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site to scan
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - harris-center
+          - ntbha
+          - harris-foundation
+          - harris-family-center
+          - webhead-technologies
+      max_pages:
+        description: Maximum pages per site
+        required: true
+        default: "10"
+        type: choice
+        options:
+          - "5"
+          - "10"
+          - "20"
+  schedule:
+    - cron: "17 8 * * 1"
+      timezone: America/Chicago
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-qa-${{ github.event_name }}-${{ inputs.site || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Select sites
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Build fixed scan matrix
+        id: matrix
+        env:
+          REQUESTED_SITE: ${{ inputs.site || 'all' }}
+        shell: bash
+        run: |
+          case "$REQUESTED_SITE" in
+            harris-center)
+              matrix='{"include":[{"slug":"harris-center","config":"config/harris.json"}]}'
+              ;;
+            ntbha)
+              matrix='{"include":[{"slug":"ntbha","config":"runner/config/ntbha-remediation.json"}]}'
+              ;;
+            harris-foundation)
+              matrix='{"include":[{"slug":"harris-foundation","config":"runner/config/harris-center-foundation.json"}]}'
+              ;;
+            harris-family-center)
+              matrix='{"include":[{"slug":"harris-family-center","config":"runner/config/harris-family-center.json"}]}'
+              ;;
+            webhead-technologies)
+              matrix='{"include":[{"slug":"webhead-technologies","config":"runner/config/webhead-technologies.json"}]}'
+              ;;
+            all)
+              matrix='{"include":[{"slug":"harris-center","config":"config/harris.json"},{"slug":"ntbha","config":"runner/config/ntbha-remediation.json"},{"slug":"harris-foundation","config":"runner/config/harris-center-foundation.json"},{"slug":"harris-family-center","config":"runner/config/harris-family-center.json"},{"slug":"webhead-technologies","config":"runner/config/webhead-technologies.json"}]}'
+              ;;
+            *)
+              echo "Unsupported site selection: $REQUESTED_SITE" >&2
+              exit 1
+              ;;
+          esac
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  scan:
+    name: Scan ${{ matrix.slug }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: runner/package-lock.json
+
+      - name: Install QA dependencies
+        working-directory: runner
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: runner
+        run: npx playwright install --with-deps chromium
+
+      - name: Define run paths
+        id: paths
+        shell: bash
+        run: |
+          run_id="GHA-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.slug }}"
+          output="gha-runs/$run_id"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "output=$output" >> "$GITHUB_OUTPUT"
+
+      - name: Run read-only website QA scan
+        env:
+          CONFIG_FILE: ${{ matrix.config }}
+          MAX_PAGES: ${{ inputs.max_pages || '10' }}
+          OUTPUT_DIR: ${{ steps.paths.outputs.output }}
+          RUN_ID: ${{ steps.paths.outputs.run_id }}
+        run: >-
+          node scripts/run-mvp.mjs
+          --input "$CONFIG_FILE"
+          --output "$OUTPUT_DIR"
+          --run-id "$RUN_ID"
+          --max-pages "$MAX_PAGES"
+
+      - name: Add results to job summary
+        env:
+          SUMMARY_FILE: ${{ steps.paths.outputs.output }}/summary.json
+        shell: bash
+        run: |
+          node <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          const fs = require("node:fs");
+          const summary = JSON.parse(fs.readFileSync(process.env.SUMMARY_FILE, "utf8"));
+          const counts = summary.counts || {};
+          console.log(`# ${summary.run.siteName}`);
+          console.log("");
+          console.log(`- Result: **${summary.run.overallStatus}**`);
+          console.log(`- Unique pages: **${summary.uniquePages}**`);
+          console.log(`- Grouped findings: **${summary.groupCount}**`);
+          console.log(`- Critical: **${counts.critical || 0}**`);
+          console.log(`- High: **${counts.high || 0}**`);
+          console.log(`- Medium: **${counts.medium || 0}**`);
+          console.log("");
+          console.log("Automated checks require manual keyboard and screen-reader review and do not establish ADA/WCAG conformance.");
+          NODE
+
+      - name: Upload visual report package
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qa-report-${{ matrix.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.paths.outputs.output }}
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 6

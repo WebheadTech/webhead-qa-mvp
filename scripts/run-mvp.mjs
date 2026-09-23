@@ -17,6 +17,7 @@ Usage:
 Options:
   --input FILE         Intake JSON (required)
   --output DIR         Complete run folder (required)
+  --run-id ID          Override the intake run ID
   --max-pages N        Override the intake page cap
   --no-axe             Skip the free axe-core checks
   --no-lighthouse      Skip the free Lighthouse check
@@ -33,7 +34,7 @@ function parseArgs(argv) {
     if (["--help", "-h"].includes(token)) args.help = true;
     else if (token === "--no-axe") args.axe = false;
     else if (token === "--no-lighthouse") args.lighthouse = false;
-    else if (["--input", "--output", "--max-pages"].includes(token)) {
+    else if (["--input", "--output", "--run-id", "--max-pages"].includes(token)) {
       const value = argv[index + 1];
       if (!value || value.startsWith("--")) throw new Error(`Missing value for ${token}`);
       args[token.slice(2).replace("-", "_")] = value;
@@ -56,12 +57,12 @@ function listValue(value) {
   return String(value).split(/[\n;,]+/).map((item) => item.trim()).filter(Boolean);
 }
 
-function normalizeIntake(raw, maxPagesOverride) {
+function normalizeIntake(raw, maxPagesOverride, runIdOverride) {
   const baseUrl = first(raw, "baseUrl", "website_url", "websiteUrl", "url");
   if (!baseUrl) throw new Error("The intake must include baseUrl or website_url.");
   const configuredLimit = maxPagesOverride || first(raw, "maxPages", "max_pages") || 10;
   return {
-    runId: first(raw, "runId", "run_id"),
+    runId: runIdOverride || first(raw, "runId", "run_id"),
     siteName: first(raw, "siteName", "site_name") || new URL(baseUrl).hostname,
     client: first(raw, "client") || "Webhead",
     baseUrl,
@@ -100,7 +101,7 @@ async function main() {
   const inputPath = path.resolve(args.input);
   const outputDir = path.resolve(args.output);
   const raw = JSON.parse(await fs.readFile(inputPath, "utf8"));
-  const intake = normalizeIntake(raw, args.max_pages);
+  const intake = normalizeIntake(raw, args.max_pages, args.run_id);
   await fs.mkdir(path.join(outputDir, "raw"), { recursive: true });
   const normalizedInput = path.join(outputDir, "intake.json");
   await fs.writeFile(normalizedInput, `${JSON.stringify(intake, null, 2)}\n`, "utf8");

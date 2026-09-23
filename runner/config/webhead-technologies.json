@@ -1,0 +1,19 @@
+{
+  "siteName": "Webhead Technologies",
+  "client": "Webhead Technologies",
+  "baseUrl": "https://www.webheadtech.com/",
+  "cms": "WordPress",
+  "environment": "Production",
+  "scope": "Baseline accessibility, responsive, performance, and functional review",
+  "sitemapUrl": "https://www.webheadtech.com/sitemap_index.xml",
+  "maxPages": 10,
+  "criticalPages": [
+    "/",
+    "/services/",
+    "/about/",
+    "/contact/",
+    "/digital-accessibility/"
+  ],
+  "formSubmissionAllowed": false,
+  "notes": "Public read-only WordPress baseline. Do not authenticate, fill or submit forms, download files, or modify production content."
+}

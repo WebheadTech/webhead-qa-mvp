@@ -35,6 +35,14 @@ The complete visual package is written under `runs/<run-id>/`. The command reque
 
 The default path must run without Power Automate Premium, BrowserStack Accessibility, a paid AI API, or new hosted infrastructure. Paid integrations are optional adapters and remain disabled until Webhead approval.
 
+## GitHub Actions cloud runner
+
+The repository includes GitHub Actions for automated tests, manual website scans, and a five-site weekly scan. These scans run on GitHub-hosted Ubuntu workers, so the QA Mac does not need to be online. Each run produces a downloadable visual report package retained for seven days.
+
+The cloud runner is read-only and never submits forms or changes CMS content. SharePoint queue pickup and report return still require an approved Microsoft workload identity; until then, GitHub Actions artifacts are the cloud output.
+
+See [GitHub Actions operations](docs/GITHUB_ACTIONS.md) for the schedule, manual-run instructions, safety controls, and SharePoint handoff limitation.
+
 ## No-admin SharePoint pilot
 
 The preferred pilot connection uses two standard Power Automate flows and the locally synced **Automated Website Testing** library. A five-minute scheduled flow claims one new intake at a time; a second flow returns the completed result. It does not need Power Automate Premium or Entra application permission while the pilot computer is signed in to OneDrive:
@@ -52,3 +60,4 @@ See [Power Automate + OneDrive Pilot](docs/POWER_AUTOMATE_NO_ADMIN_SETUP.md) for
 - [Operations and rollout](docs/OPERATIONS.md)
 - [IT connection worksheet](docs/IT_CONNECTION_WORKSHEET.md)
 - [Power Automate + OneDrive pilot](docs/POWER_AUTOMATE_NO_ADMIN_SETUP.md)
+- [GitHub Actions operations](docs/GITHUB_ACTIONS.md)
