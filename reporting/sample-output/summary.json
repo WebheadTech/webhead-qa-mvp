@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-26T16:30:33.117Z",
+  "run": {
+    "runId": "HC-20260826-001",
+    "siteName": "The Harris Center for Mental Health and IDD",
+    "baseUrl": "https://www.theharriscenter.org/",
+    "cms": "Drupal 10",
+    "environment": "Production",
+    "scope": "Public baseline",
+    "startedAt": "2026-08-26T14:00:00-05:00",
+    "completedAt": "2026-08-26T15:10:00-05:00",
+    "pagesTested": 6,
+    "overallStatus": "Amber",
+    "overallMessage": "Public smoke checks passed; accessibility remediation and clean-session verification are needed.",
+    "tools": [
+      "In-app browser inspection",
+      "Read-only DOM checks",
+      "Passive HTTP checks"
+    ],
+    "limitations": [
+      "The browser session was authenticated to Drupal; admin toolbar effects require an unauthenticated retest.",
+      "No production forms were submitted and no site content or configuration was changed.",
+      "Lighthouse, axe, WAVE, BrowserStack and NVDA were not run in this baseline.",
+      "This report supports QA triage and is not a WCAG conformance audit or legal determination."
+    ],
+    "readiness": [
+      {
+        "name": "Functional smoke",
+        "status": "Pass",
+        "evidence": "All 6 sampled endpoints returned HTTP 200 and primary public journeys loaded."
+      },
+      {
+        "name": "Responsive layout",
+        "status": "Conditional",
+        "evidence": "Content was usable after overlays were minimized; clean public-session retest required."
+      },
+      {
+        "name": "Accessibility",
+        "status": "At risk",
+        "evidence": "Heading, landmark, duplicate-ID, iframe-title and overlay findings remain open."
+      },
+      {
+        "name": "Forms",
+        "status": "Partial",
+        "evidence": "Visible contact fields had labels; submission and validation were not exercised."
+      },
+      {
+        "name": "Performance",
+        "status": "Partial",
+        "evidence": "Only single-request HTTP observations were captured; Lighthouse was not run."
+      },
+      {
+        "name": "Security headers",
+        "status": "Review",
+        "evidence": "Passive header observations require owner and security-team review."
+      }
+    ]
+  },
+  "rawFindingCount": 20,
+  "groupCount": 12,
+  "uniquePages": 6,
+  "needsReviewCount": 3,
+  "counts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 8,
+    "low": 2,
+    "info": 0
+  },
+  "triage": {
+    "mode": "deterministic-rule-component",
+    "aiEnabled": false,
+    "aiProvider": "disabled",
+    "aiEnrichment": null
+  },
+  "groups": [
+    {
+      "id": "HC-001",
+      "key": "mobile-obstruction::olark-mobile-chat",
+      "ruleId": "mobile-obstruction",
+      "title": "Chat overlay obscures the mobile homepage",
+      "description": "The Olark chat initially covered nearly the entire narrow viewport and obscured page content.",
+      "severity": "high",
+      "category": "Mobile UX / accessibility",
+      "component": "olark-mobile-chat",
+      "status": "Needs review",
+      "needsReview": true,
+      "recommendation": "Disable auto-open on small screens or use a non-blocking launcher, then retest keyboard and screen-reader behavior.",
+      "evidence": [
+        "Observed in an authenticated narrow browser session; public retest required."
+      ],
+      "selectors": [
+        "#olark-wrapper"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/"
+      ],
+      "sources": [
+        "visual inspection"
+      ],
+      "sourceFindingIds": [
+        "HC-001"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-002",
+      "key": "frame-title::locations-map",
+      "ruleId": "frame-title",
+      "title": "Locations map iframe has no accessible title",
+      "description": "The visible Google map iframe had neither a title nor an aria-label.",
+      "severity": "high",
+      "category": "Accessibility",
+      "component": "locations-map",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Add a concise iframe title such as “Harris Center locations map” and verify it with axe and NVDA.",
+      "evidence": [
+        "DOM inspection found title=\"\" and aria-label=\"\"."
+      ],
+      "selectors": [
+        "iframe"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/locations"
+      ],
+      "sources": [
+        "DOM inspection"
+      ],
+      "sourceFindingIds": [
+        "HC-002"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-003",
+      "key": "landmark-unique::site-shell",
+      "ruleId": "landmark-unique",
+      "title": "Shared template lacks banner and contentinfo landmarks",
+      "description": "The page has a main landmark but no semantic site header/banner or footer/contentinfo landmark.",
+      "severity": "medium",
+      "category": "Accessibility",
+      "component": "site-shell",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Use semantic <header> and <footer> elements, or equivalent unique roles, in the shared Drupal theme.",
+      "evidence": [
+        "Landmark inventory: main=1, banner=0, contentinfo=0."
+      ],
+      "selectors": [
+        "header, footer"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/",
+        "https://www.theharriscenter.org/ada-508-compliance",
+        "https://www.theharriscenter.org/contact",
+        "https://www.theharriscenter.org/locations",
+        "https://www.theharriscenter.org/search/node?keys=crisis",
+        "https://www.theharriscenter.org/services"
+      ],
+      "sources": [
+        "DOM inspection"
+      ],
+      "sourceFindingIds": [
+        "HC-003-01",
+        "HC-003-02",
+        "HC-003-03",
+        "HC-003-04",
+        "HC-003-05",
+        "HC-003-06"
+      ],
+      "screenshots": [],
+      "occurrences": 6
+    },
+    {
+      "id": "HC-004",
+      "key": "heading-order::home-main-content",
+      "ruleId": "heading-order",
+      "title": "Homepage H1 does not describe the page",
+      "description": "The only H1 is “Our Values” and it appears below H2 and H3 content.",
+      "severity": "medium",
+      "category": "Headings",
+      "component": "home-main-content",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Add one descriptive page-level H1 near the start of main content and normalize the H2/H3 hierarchy.",
+      "evidence": [
+        "Heading inventory begins with H3 About Us and H2 Our Mission before H1 Our Values."
+      ],
+      "selectors": [
+        "main h1"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/"
+      ],
+      "sources": [
+        "heading inventory"
+      ],
+      "sourceFindingIds": [
+        "HC-004"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-005",
+      "key": "page-has-one-h1::locations-main-content",
+      "ruleId": "page-has-one-h1",
+      "title": "Locations page contains two H1 elements",
+      "description": "The page title and the phone number 713-970-7000 are both marked as H1.",
+      "severity": "medium",
+      "category": "Headings",
+      "component": "locations-main-content",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Keep the page title as H1 and restyle the phone callout without heading level 1.",
+      "evidence": [
+        "H1 count=2."
+      ],
+      "selectors": [
+        "main h1"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/locations"
+      ],
+      "sources": [
+        "heading inventory"
+      ],
+      "sourceFindingIds": [
+        "HC-005"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-006",
+      "key": "page-has-one-h1::contact-main-content",
+      "ruleId": "page-has-one-h1",
+      "title": "Contact page contains two H1 elements",
+      "description": "The page title and “Contact 713.970.7000:” are both marked as H1.",
+      "severity": "medium",
+      "category": "Headings",
+      "component": "contact-main-content",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Keep one page-level H1 and use a lower heading or styled text for the callout.",
+      "evidence": [
+        "H1 count=2."
+      ],
+      "selectors": [
+        "main h1"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/contact"
+      ],
+      "sources": [
+        "heading inventory"
+      ],
+      "sourceFindingIds": [
+        "HC-006"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-007",
+      "key": "page-has-h1::search-results-heading",
+      "ruleId": "page-has-h1",
+      "title": "Search-results page has no H1",
+      "description": "“Search results” is marked as H2 and the page contains no H1.",
+      "severity": "medium",
+      "category": "Headings",
+      "component": "search-results-heading",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Promote the search-results topic to H1 and keep result titles beneath it.",
+      "evidence": [
+        "H1 count=0; Search results is H2."
+      ],
+      "selectors": [
+        "main h2"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/search/node?keys=crisis"
+      ],
+      "sources": [
+        "heading inventory"
+      ],
+      "sourceFindingIds": [
+        "HC-007"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-008",
+      "key": "duplicate-id::reusable-content-instance-id",
+      "ruleId": "duplicate-id",
+      "title": "Reusable Drupal content generates duplicate IDs",
+      "description": "The same identifier is assigned to more than one element in the document.",
+      "severity": "medium",
+      "category": "HTML robustness",
+      "component": "reusable-content-instance-id",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Generate unique component IDs and update dependent fragment links, labels and scripts.",
+      "evidence": [
+        "directory appears three times.",
+        "edit-keys appears twice.",
+        "resources appears twice."
+      ],
+      "selectors": [
+        "#directory",
+        "#edit-keys",
+        "#resources"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/contact",
+        "https://www.theharriscenter.org/search/node?keys=crisis",
+        "https://www.theharriscenter.org/services"
+      ],
+      "sources": [
+        "DOM inspection"
+      ],
+      "sourceFindingIds": [
+        "HC-008-01",
+        "HC-008-02",
+        "HC-008-03"
+      ],
+      "screenshots": [],
+      "occurrences": 3
+    },
+    {
+      "id": "HC-009",
+      "key": "console-error::footer-interaction-js",
+      "ruleId": "console-error",
+      "title": "Shared footer JavaScript throws an uncaught TypeError",
+      "description": "Compiled footer code assigns onclick to a null element.",
+      "severity": "medium",
+      "category": "JavaScript reliability",
+      "component": "footer-interaction-js",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Correct the selector or add a null guard and add console-error regression coverage.",
+      "evidence": [
+        "A second identical uncaught TypeError was captured during the same load.",
+        "TypeError: Cannot set properties of null (setting 'onclick')."
+      ],
+      "selectors": [
+        "compiled footer bundle"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/"
+      ],
+      "sources": [
+        "browser console"
+      ],
+      "sourceFindingIds": [
+        "HC-009-01",
+        "HC-009-02"
+      ],
+      "screenshots": [],
+      "occurrences": 2
+    },
+    {
+      "id": "HC-010",
+      "key": "security-header-review::edge-response-headers",
+      "ruleId": "security-header-review",
+      "title": "Response-header policy needs owner review",
+      "description": "The sampled response used HSTS max-age=300 and did not expose CSP, Referrer-Policy or Permissions-Policy.",
+      "severity": "medium",
+      "category": "HTTP hardening",
+      "component": "edge-response-headers",
+      "status": "Review",
+      "needsReview": true,
+      "recommendation": "Have the site owner and security team review the intended policies and stage any changes before rollout.",
+      "evidence": [
+        "Passive response-header observation only; this is not a vulnerability finding."
+      ],
+      "selectors": [],
+      "affectedPages": [
+        "https://www.theharriscenter.org/"
+      ],
+      "sources": [
+        "HTTP response"
+      ],
+      "sourceFindingIds": [
+        "HC-010"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-011",
+      "key": "accessibility-statement-governance::accessibility-statement",
+      "ruleId": "accessibility-statement-governance",
+      "title": "Accessibility statement needs standards and heading review",
+      "description": "The statement targets WCAG 2.1 AA, sections jump from H1 to H3, and automated-overlay claims should not be treated as proof of conformance.",
+      "severity": "low",
+      "category": "Accessibility governance",
+      "component": "accessibility-statement",
+      "status": "Needs review",
+      "needsReview": true,
+      "recommendation": "Align the statement with Webhead’s approved standard and use evidence-based conformance language.",
+      "evidence": [
+        "Content and heading inventory review."
+      ],
+      "selectors": [
+        "main article"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/ada-508-compliance"
+      ],
+      "sources": [
+        "content review"
+      ],
+      "sourceFindingIds": [
+        "HC-011"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    },
+    {
+      "id": "HC-012",
+      "key": "search-snippet-quality::drupal-search-index",
+      "ruleId": "search-snippet-quality",
+      "title": "Search result exposes embedded CSS",
+      "description": "At least one Contact-page result snippet includes embedded CSS rather than useful page content.",
+      "severity": "low",
+      "category": "Search content quality",
+      "component": "drupal-search-index",
+      "status": "Open",
+      "needsReview": false,
+      "recommendation": "Exclude style or configuration text from indexed body fields and rebuild the Drupal search index.",
+      "evidence": [
+        "Visible snippet began with #bid-761 .block--wrapper { padding-top: 0px … }."
+      ],
+      "selectors": [
+        ".search-result__snippet"
+      ],
+      "affectedPages": [
+        "https://www.theharriscenter.org/search/node?keys=crisis"
+      ],
+      "sources": [
+        "visual inspection"
+      ],
+      "sourceFindingIds": [
+        "HC-012"
+      ],
+      "screenshots": [],
+      "occurrences": 1
+    }
+  ]
+}

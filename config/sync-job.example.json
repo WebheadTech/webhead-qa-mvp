@@ -1,0 +1,23 @@
+{
+  "listItemId": "pilot-001",
+  "runId": "SYNC-BRIDGE-SMOKE-001",
+  "siteName": "Example Domain",
+  "websiteUrl": "https://example.com/",
+  "client": "Webhead",
+  "cms": "Unknown",
+  "environment": "Production",
+  "sitemapUrl": "",
+  "testingScope": "Baseline",
+  "criticalPages": [
+    "/"
+  ],
+  "loginRequired": false,
+  "credentialProfile": "",
+  "requestedBrowsers": [
+    "Desktop Chrome",
+    "Mobile"
+  ],
+  "notes": "Local no-admin queue bridge smoke test.",
+  "maxPages": 1,
+  "formSubmissionAllowed": false
+}

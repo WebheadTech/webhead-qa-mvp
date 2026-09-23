@@ -1,0 +1,38 @@
+[
+  {
+    "auto_insert": 1,
+    "insert_number": 0,
+    "use_rules": false,
+    "rules": [],
+    "priority": 10,
+    "location_extra": [],
+    "shortcode_attributes": [],
+    "compiled_code": "",
+    "tags": [],
+    "cloud_id": false,
+    "custom_shortcode": "",
+    "title": "NTBHA – Accessibility DOM Remediations v1",
+    "code": "/**\n * NTBHA accessibility remediation layer.\n *\n * Designed for a site-wide JavaScript snippet in WPCode Lite. The script is\n * idempotent and only adds accessibility metadata or removes duplicate IDs\n * from Elementor's non-interactive sticky-header spacer clone.\n */\n(() => {\n  const applyFixes = () => {\n    document.querySelectorAll(\"#OhMDChatWidget-root iframe\").forEach((frame) => {\n      const src = frame.getAttribute(\"src\") || \"\";\n      let title = \"NTBHA secure chat\";\n      if (src.includes(\"/button\")) title = \"Open NTBHA secure chat\";\n      else if (src.includes(\"/prompt\")) title = \"NTBHA secure chat prompt\";\n      frame.setAttribute(\"title\", title);\n    });\n\n    document\n      .querySelectorAll(\"img.e-page-transition--preloader:not([alt])\")\n      .forEach((image) => image.setAttribute(\"alt\", \"\"));\n\n    document.querySelectorAll(\".elementor-sticky__spacer\").forEach((spacer) => {\n      spacer.setAttribute(\"aria-hidden\", \"true\");\n      spacer.removeAttribute(\"id\");\n      spacer.querySelectorAll(\"[id]\").forEach((element) => element.removeAttribute(\"id\"));\n    });\n\n    document\n      .querySelectorAll('svg[id=\"Layer_1\"]')\n      .forEach((icon) => icon.removeAttribute(\"id\"));\n\n    document\n      .querySelectorAll(\n        '.post-3142 > .elementor-post__card > .elementor-post__thumbnail__link'\n      )\n      .forEach((link) => {\n        if (!link.getAttribute(\"aria-label\")) {\n          link.setAttribute(\n            \"aria-label\",\n            \"Read: Congratulations to Kim Samples – MHFA Outreach Worker Star Award\"\n          );\n        }\n      });\n  };\n\n  const start = () => {\n    applyFixes();\n    new MutationObserver(applyFixes).observe(document.documentElement, {\n      childList: true,\n      subtree: true,\n      attributes: true,\n      attributeFilter: [\"src\"],\n    });\n  };\n\n  if (document.readyState === \"loading\") {\n    document.addEventListener(\"DOMContentLoaded\", start, { once: true });\n  } else {\n    start();\n  }\n})();\n",
+    "code_type": "js",
+    "location": "site_wide_header",
+    "note": "Webhead QA remediation, validated in 20 isolated page/viewport runs on 2026-08-30."
+  },
+  {
+    "auto_insert": 1,
+    "insert_number": 0,
+    "use_rules": false,
+    "rules": [],
+    "priority": 10,
+    "location_extra": [],
+    "shortcode_attributes": [],
+    "compiled_code": "",
+    "tags": [],
+    "cloud_id": false,
+    "custom_shortcode": "",
+    "title": "NTBHA – Responsive and Contrast Remediations v1",
+    "code": "/**\n * NTBHA responsive and contrast remediations.\n * Designed for a site-wide CSS snippet in WPCode Lite.\n */\nhtml,\nbody {\n  max-width: 100%;\n  overflow-x: clip !important;\n}\n\n/* Elementor's top contact list applies negative inline margins on mobile. */\n@media (max-width: 767px) {\n  .elementor-element-2cd46df0\n    .elementor-icon-list-items.elementor-inline-items {\n    width: 100% !important;\n    max-width: 100% !important;\n    margin-inline: 0 !important;\n  }\n}\n\n/* Remove the nine-pixel full-width overflow configured on these containers. */\n.elementor-element-3a24eb2,\n.elementor-element-92d6b5a,\n.elementor-element-21be5a4,\n.elementor-element-679db63,\n.elementor-element-c1a4e15 {\n  --margin-left: 0px !important;\n  --margin-right: 0px !important;\n}\n\n/* WCAG AA contrast for the Events page call-to-action. */\nbody.page-id-2106 a[href=\"/all-events\"] {\n  color: #fff !important;\n  background-color: #005a8d !important;\n}\n\nbody.page-id-2106 a[href=\"/all-events\"]:hover,\nbody.page-id-2106 a[href=\"/all-events\"]:focus-visible {\n  color: #fff !important;\n  background-color: #003f63 !important;\n}\n\nbody.page-id-2106 a[href=\"/all-events\"] .elementor-button-text {\n  color: inherit !important;\n}\n",
+    "code_type": "css",
+    "location": "site_wide_header",
+    "note": "Webhead QA remediation, validated in 20 isolated page/viewport runs on 2026-08-30."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "runId": "HARRIS-FAMILY-CENTER-BASELINE-20260909-01",
+  "siteName": "Harris Family Center",
+  "client": "Harris Family Center",
+  "baseUrl": "https://harrisfamilycenter.org/",
+  "cms": "Drupal",
+  "environment": "Production",
+  "scope": "Baseline accessibility, responsive, performance, and functional review",
+  "maxPages": 10,
+  "criticalPages": [
+    "/"
+  ],
+  "formSubmissionAllowed": false,
+  "notes": "Public read-only Drupal baseline. Do not authenticate, fill forms, submit forms, or modify production content."
+}

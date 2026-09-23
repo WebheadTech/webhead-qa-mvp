@@ -1,0 +1,21 @@
+[
+  {
+    "id": "1",
+    "@odata.etag": "\"mock-1\"",
+    "fields": {
+      "Title": "Harris Center",
+      "field_1": "https://www.theharriscenter.org/",
+      "field_2": "Harris Center",
+      "field_3": "Drupal",
+      "field_4": "Production",
+      "field_6": "Baseline",
+      "field_7": "/services\n/locations\n/contact\n/search/node\n/ada-508-compliance",
+      "field_8": false,
+      "field_10": "No",
+      "field_11": "Once",
+      "field_12": ["Desktop Chrome", "Mobile Chrome"],
+      "field_15": "New",
+      "field_14": "Public-page pilot. Do not submit forms or change production content."
+    }
+  }
+]

@@ -1,0 +1,445 @@
+{
+  "generatedAt": "2026-08-31T01:26:06.346Z",
+  "summary": {
+    "runs": 20,
+    "httpFailures": 0,
+    "violationGroups": [
+      "button-name"
+    ],
+    "totalViolationNodes": 18,
+    "missingAltRuns": 0,
+    "duplicateIdRuns": 0,
+    "overflowRuns": 0,
+    "untitledOhmdFrameRuns": 0
+  },
+  "result": [
+    {
+      "device": "desktop",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/about-us/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/patient-resources-info/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/events/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/providers-procurement/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/contact-us/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/accessibility-statement/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/services/bienstar-bilingual-counseling-services/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/category/news/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "path": "/maternal-mental-health/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          1440,
+          1440
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/about-us/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/patient-resources-info/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/events/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/providers-procurement/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/contact-us/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/accessibility-statement/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/services/bienstar-bilingual-counseling-services/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/category/news/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "path": "/maternal-mental-health/",
+      "status": 200,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "dom": {
+        "missingAlt": 0,
+        "duplicateIds": 0,
+        "overflow": false,
+        "dimensions": [
+          390,
+          390
+        ],
+        "untitledOhmdFrames": 0
+      }
+    }
+  ]
+}

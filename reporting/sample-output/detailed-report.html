@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detailed QA report</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5b6475; --line:#d7dce5; --surface:#fff; --soft:#f4f6f9; --brand:#154c79; --brand2:#067a78; --good:#177245; --good-bg:#e9f6ef; --warn:#8a4b00; --warn-bg:#fff3db; --bad:#a1202e; --bad-bg:#fdecef; --neutral:#4c5565; --shadow:0 8px 26px rgba(23,32,51,.08); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--soft); line-height:1.55; }
+    a { color:var(--brand); text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible { outline:3px solid #ffbf47; outline-offset:3px; }
+    .skip { position:absolute; left:-999px; top:0; padding:.7rem 1rem; background:var(--ink); color:#fff; z-index:100; }
+    .skip:focus { left:.75rem; top:.75rem; }
+    .wrap { width:min(1180px, calc(100% - 2rem)); margin-inline:auto; }
+    .hero { background:linear-gradient(135deg,var(--brand),#103352); color:#fff; padding:2.4rem 0 2rem; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.09em; font-weight:750; font-size:.76rem; opacity:.9; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { margin:.35rem 0 .55rem; font-size:clamp(2rem,4vw,3.25rem); }
+    h2 { margin:0 0 1rem; font-size:clamp(1.3rem,2.2vw,1.8rem); }
+    h3 { font-size:1.08rem; }
+    .hero p { max-width:72ch; margin:.4rem 0; }
+    main { padding:1.5rem 0 3rem; }
+    section { margin:0 0 1.5rem; }
+    .grid { display:grid; gap:1rem; }
+    .metrics { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .two { grid-template-columns:1fr 1fr; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.15rem; box-shadow:var(--shadow); }
+    .metric strong { display:block; font-size:1.7rem; line-height:1.1; }
+    .metric span { color:var(--muted); font-size:.88rem; }
+    .badge { display:inline-block; border-radius:999px; padding:.2rem .62rem; font-size:.78rem; font-weight:750; white-space:nowrap; }
+    .badge-good { color:var(--good); background:var(--good-bg); }
+    .badge-warn { color:var(--warn); background:var(--warn-bg); }
+    .badge-bad { color:var(--bad); background:var(--bad-bg); }
+    .badge-neutral { color:var(--neutral); background:#eef0f4; }
+    .severity-list { display:grid; grid-template-columns:repeat(5,1fr); gap:.65rem; }
+    .severity-list div { border-left:5px solid var(--line); padding:.5rem .65rem; background:var(--soft); border-radius:6px; }
+    .severity-list .critical,.severity-list .high { border-left-color:var(--bad); }
+    .severity-list .medium { border-left-color:var(--warn); }
+    .severity-list .low,.severity-list .info { border-left-color:var(--brand2); }
+    .severity-list strong { display:block; font-size:1.35rem; }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; background:var(--surface); }
+    caption { text-align:left; font-weight:750; font-size:1.05rem; padding:0 0 .65rem; }
+    th,td { border-bottom:1px solid var(--line); padding:.7rem .65rem; text-align:left; vertical-align:top; }
+    th { background:var(--soft); font-size:.82rem; }
+    td { font-size:.9rem; }
+    .finding { border-left:6px solid var(--line); }
+    .finding.severity-critical,.finding.severity-high { border-left-color:var(--bad); }
+    .finding.severity-medium { border-left-color:var(--warn); }
+    .finding.severity-low,.finding.severity-info { border-left-color:var(--brand2); }
+    .finding header { display:flex; gap:.6rem; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; }
+    .finding h3 { margin:.25rem 0 .65rem; }
+    .finding dl { display:grid; grid-template-columns:9rem 1fr; gap:.35rem .7rem; margin:.75rem 0; }
+    dt { font-weight:750; }
+    dd { margin:0; overflow-wrap:anywhere; }
+    .muted { color:var(--muted); }
+    .callout { border-left:5px solid var(--brand2); }
+    .compact { margin:.4rem 0; padding-left:1.25rem; }
+    footer { border-top:1px solid var(--line); color:var(--muted); padding:1.2rem 0 2rem; font-size:.84rem; }
+    @media (max-width:850px) { .metrics { grid-template-columns:repeat(2,1fr); } .two { grid-template-columns:1fr; } .severity-list { grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:560px) { .wrap { width:min(100% - 1rem,1180px); } .metrics,.severity-list { grid-template-columns:1fr 1fr; } .card { padding:.9rem; } .finding dl { grid-template-columns:1fr; } th,td { padding:.55rem .45rem; } }
+    @media print { body { background:#fff; } .hero { background:#fff; color:#000; border-bottom:2px solid #000; } .card { box-shadow:none; break-inside:avoid; } a { color:#000; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to report content</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Webhead website quality assurance</div>
+      <h1>Detailed QA report</h1>
+      <p>The Harris Center for Mental Health and IDD · https://www.theharriscenter.org/ · Run HC-20260826-001</p>
+      <p>12 grouped findings from 20 observations</p>
+    </div>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="card" aria-labelledby="scope"><h2 id="scope">Scope and method</h2><dl>
+      <dt>Site</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a></dd>
+      <dt>CMS</dt><dd>Drupal 10</dd>
+      <dt>Environment</dt><dd>Production</dd>
+      <dt>Scope</dt><dd>Public baseline</dd>
+      <dt>Completed</dt><dd>2026-08-26T15:10:00-05:00</dd>
+      <dt>Tools</dt><dd>In-app browser inspection, Read-only DOM checks, Passive HTTP checks</dd>
+    </dl><h3>Limitations</h3><ul class="compact"><li>The browser session was authenticated to Drupal; admin toolbar effects require an unauthenticated retest.</li><li>No production forms were submitted and no site content or configuration was changed.</li><li>Lighthouse, axe, WAVE, BrowserStack and NVDA were not run in this baseline.</li><li>This report supports QA triage and is not a WCAG conformance audit or legal determination.</li></ul></section>
+    <section aria-labelledby="findings"><h2 id="findings">Grouped findings</h2><div class="grid"><article class="card finding severity-high" aria-labelledby="finding-HC-001">
+    <header><div><span class="badge badge-bad">High</span> <span class="badge badge-neutral">Needs review</span> <span class="badge badge-warn">Human review</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-001">HC-001 — Chat overlay obscures the mobile homepage</h3>
+    <p>The Olark chat initially covered nearly the entire narrow viewport and obscured page content.</p>
+    <dl>
+      <dt>Rule</dt><dd>mobile-obstruction</dd>
+      <dt>Category</dt><dd>Mobile UX / accessibility</dd>
+      <dt>Component</dt><dd>olark-mobile-chat</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a></dd>
+      <dt>Selectors</dt><dd>#olark-wrapper</dd>
+      <dt>Evidence</dt><dd>Observed in an authenticated narrow browser session; public retest required.</dd>
+      <dt>Sources</dt><dd>visual inspection</dd>
+      <dt>Recommendation</dt><dd>Disable auto-open on small screens or use a non-blocking launcher, then retest keyboard and screen-reader behavior.</dd>
+    </dl>
+  </article><article class="card finding severity-high" aria-labelledby="finding-HC-002">
+    <header><div><span class="badge badge-bad">High</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-002">HC-002 — Locations map iframe has no accessible title</h3>
+    <p>The visible Google map iframe had neither a title nor an aria-label.</p>
+    <dl>
+      <dt>Rule</dt><dd>frame-title</dd>
+      <dt>Category</dt><dd>Accessibility</dd>
+      <dt>Component</dt><dd>locations-map</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/locations">https://www.theharriscenter.org/locations</a></dd>
+      <dt>Selectors</dt><dd>iframe</dd>
+      <dt>Evidence</dt><dd>DOM inspection found title=&quot;&quot; and aria-label=&quot;&quot;.</dd>
+      <dt>Sources</dt><dd>DOM inspection</dd>
+      <dt>Recommendation</dt><dd>Add a concise iframe title such as “Harris Center locations map” and verify it with axe and NVDA.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-003">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>6 observations</span></header>
+    <h3 id="finding-HC-003">HC-003 — Shared template lacks banner and contentinfo landmarks</h3>
+    <p>The page has a main landmark but no semantic site header/banner or footer/contentinfo landmark.</p>
+    <dl>
+      <dt>Rule</dt><dd>landmark-unique</dd>
+      <dt>Category</dt><dd>Accessibility</dd>
+      <dt>Component</dt><dd>site-shell</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a><br><a href="https://www.theharriscenter.org/ada-508-compliance">https://www.theharriscenter.org/ada-508-compliance</a><br><a href="https://www.theharriscenter.org/contact">https://www.theharriscenter.org/contact</a><br><a href="https://www.theharriscenter.org/locations">https://www.theharriscenter.org/locations</a><br><a href="https://www.theharriscenter.org/search/node?keys=crisis">https://www.theharriscenter.org/search/node?keys=crisis</a><br><a href="https://www.theharriscenter.org/services">https://www.theharriscenter.org/services</a></dd>
+      <dt>Selectors</dt><dd>header, footer</dd>
+      <dt>Evidence</dt><dd>Landmark inventory: main=1, banner=0, contentinfo=0.</dd>
+      <dt>Sources</dt><dd>DOM inspection</dd>
+      <dt>Recommendation</dt><dd>Use semantic &lt;header&gt; and &lt;footer&gt; elements, or equivalent unique roles, in the shared Drupal theme.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-004">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-004">HC-004 — Homepage H1 does not describe the page</h3>
+    <p>The only H1 is “Our Values” and it appears below H2 and H3 content.</p>
+    <dl>
+      <dt>Rule</dt><dd>heading-order</dd>
+      <dt>Category</dt><dd>Headings</dd>
+      <dt>Component</dt><dd>home-main-content</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a></dd>
+      <dt>Selectors</dt><dd>main h1</dd>
+      <dt>Evidence</dt><dd>Heading inventory begins with H3 About Us and H2 Our Mission before H1 Our Values.</dd>
+      <dt>Sources</dt><dd>heading inventory</dd>
+      <dt>Recommendation</dt><dd>Add one descriptive page-level H1 near the start of main content and normalize the H2/H3 hierarchy.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-005">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-005">HC-005 — Locations page contains two H1 elements</h3>
+    <p>The page title and the phone number 713-970-7000 are both marked as H1.</p>
+    <dl>
+      <dt>Rule</dt><dd>page-has-one-h1</dd>
+      <dt>Category</dt><dd>Headings</dd>
+      <dt>Component</dt><dd>locations-main-content</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/locations">https://www.theharriscenter.org/locations</a></dd>
+      <dt>Selectors</dt><dd>main h1</dd>
+      <dt>Evidence</dt><dd>H1 count=2.</dd>
+      <dt>Sources</dt><dd>heading inventory</dd>
+      <dt>Recommendation</dt><dd>Keep the page title as H1 and restyle the phone callout without heading level 1.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-006">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-006">HC-006 — Contact page contains two H1 elements</h3>
+    <p>The page title and “Contact 713.970.7000:” are both marked as H1.</p>
+    <dl>
+      <dt>Rule</dt><dd>page-has-one-h1</dd>
+      <dt>Category</dt><dd>Headings</dd>
+      <dt>Component</dt><dd>contact-main-content</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/contact">https://www.theharriscenter.org/contact</a></dd>
+      <dt>Selectors</dt><dd>main h1</dd>
+      <dt>Evidence</dt><dd>H1 count=2.</dd>
+      <dt>Sources</dt><dd>heading inventory</dd>
+      <dt>Recommendation</dt><dd>Keep one page-level H1 and use a lower heading or styled text for the callout.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-007">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-007">HC-007 — Search-results page has no H1</h3>
+    <p>“Search results” is marked as H2 and the page contains no H1.</p>
+    <dl>
+      <dt>Rule</dt><dd>page-has-h1</dd>
+      <dt>Category</dt><dd>Headings</dd>
+      <dt>Component</dt><dd>search-results-heading</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/search/node?keys=crisis">https://www.theharriscenter.org/search/node?keys=crisis</a></dd>
+      <dt>Selectors</dt><dd>main h2</dd>
+      <dt>Evidence</dt><dd>H1 count=0; Search results is H2.</dd>
+      <dt>Sources</dt><dd>heading inventory</dd>
+      <dt>Recommendation</dt><dd>Promote the search-results topic to H1 and keep result titles beneath it.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-008">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>3 observations</span></header>
+    <h3 id="finding-HC-008">HC-008 — Reusable Drupal content generates duplicate IDs</h3>
+    <p>The same identifier is assigned to more than one element in the document.</p>
+    <dl>
+      <dt>Rule</dt><dd>duplicate-id</dd>
+      <dt>Category</dt><dd>HTML robustness</dd>
+      <dt>Component</dt><dd>reusable-content-instance-id</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/contact">https://www.theharriscenter.org/contact</a><br><a href="https://www.theharriscenter.org/search/node?keys=crisis">https://www.theharriscenter.org/search/node?keys=crisis</a><br><a href="https://www.theharriscenter.org/services">https://www.theharriscenter.org/services</a></dd>
+      <dt>Selectors</dt><dd>#directory, #edit-keys, #resources</dd>
+      <dt>Evidence</dt><dd>directory appears three times. | edit-keys appears twice. | resources appears twice.</dd>
+      <dt>Sources</dt><dd>DOM inspection</dd>
+      <dt>Recommendation</dt><dd>Generate unique component IDs and update dependent fragment links, labels and scripts.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-009">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Open</span></div><span>2 observations</span></header>
+    <h3 id="finding-HC-009">HC-009 — Shared footer JavaScript throws an uncaught TypeError</h3>
+    <p>Compiled footer code assigns onclick to a null element.</p>
+    <dl>
+      <dt>Rule</dt><dd>console-error</dd>
+      <dt>Category</dt><dd>JavaScript reliability</dd>
+      <dt>Component</dt><dd>footer-interaction-js</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a></dd>
+      <dt>Selectors</dt><dd>compiled footer bundle</dd>
+      <dt>Evidence</dt><dd>A second identical uncaught TypeError was captured during the same load. | TypeError: Cannot set properties of null (setting &#39;onclick&#39;).</dd>
+      <dt>Sources</dt><dd>browser console</dd>
+      <dt>Recommendation</dt><dd>Correct the selector or add a null guard and add console-error regression coverage.</dd>
+    </dl>
+  </article><article class="card finding severity-medium" aria-labelledby="finding-HC-010">
+    <header><div><span class="badge badge-warn">Medium</span> <span class="badge badge-neutral">Review</span> <span class="badge badge-warn">Human review</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-010">HC-010 — Response-header policy needs owner review</h3>
+    <p>The sampled response used HSTS max-age=300 and did not expose CSP, Referrer-Policy or Permissions-Policy.</p>
+    <dl>
+      <dt>Rule</dt><dd>security-header-review</dd>
+      <dt>Category</dt><dd>HTTP hardening</dd>
+      <dt>Component</dt><dd>edge-response-headers</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/">https://www.theharriscenter.org/</a></dd>
+      <dt>Selectors</dt><dd>Not supplied</dd>
+      <dt>Evidence</dt><dd>Passive response-header observation only; this is not a vulnerability finding.</dd>
+      <dt>Sources</dt><dd>HTTP response</dd>
+      <dt>Recommendation</dt><dd>Have the site owner and security team review the intended policies and stage any changes before rollout.</dd>
+    </dl>
+  </article><article class="card finding severity-low" aria-labelledby="finding-HC-011">
+    <header><div><span class="badge badge-neutral">Low</span> <span class="badge badge-neutral">Needs review</span> <span class="badge badge-warn">Human review</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-011">HC-011 — Accessibility statement needs standards and heading review</h3>
+    <p>The statement targets WCAG 2.1 AA, sections jump from H1 to H3, and automated-overlay claims should not be treated as proof of conformance.</p>
+    <dl>
+      <dt>Rule</dt><dd>accessibility-statement-governance</dd>
+      <dt>Category</dt><dd>Accessibility governance</dd>
+      <dt>Component</dt><dd>accessibility-statement</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/ada-508-compliance">https://www.theharriscenter.org/ada-508-compliance</a></dd>
+      <dt>Selectors</dt><dd>main article</dd>
+      <dt>Evidence</dt><dd>Content and heading inventory review.</dd>
+      <dt>Sources</dt><dd>content review</dd>
+      <dt>Recommendation</dt><dd>Align the statement with Webhead’s approved standard and use evidence-based conformance language.</dd>
+    </dl>
+  </article><article class="card finding severity-low" aria-labelledby="finding-HC-012">
+    <header><div><span class="badge badge-neutral">Low</span> <span class="badge badge-neutral">Open</span></div><span>1 observation</span></header>
+    <h3 id="finding-HC-012">HC-012 — Search result exposes embedded CSS</h3>
+    <p>At least one Contact-page result snippet includes embedded CSS rather than useful page content.</p>
+    <dl>
+      <dt>Rule</dt><dd>search-snippet-quality</dd>
+      <dt>Category</dt><dd>Search content quality</dd>
+      <dt>Component</dt><dd>drupal-search-index</dd>
+      <dt>Affected pages</dt><dd><a href="https://www.theharriscenter.org/search/node?keys=crisis">https://www.theharriscenter.org/search/node?keys=crisis</a></dd>
+      <dt>Selectors</dt><dd>.search-result__snippet</dd>
+      <dt>Evidence</dt><dd>Visible snippet began with #bid-761 .block--wrapper { padding-top: 0px … }.</dd>
+      <dt>Sources</dt><dd>visual inspection</dd>
+      <dt>Recommendation</dt><dd>Exclude style or configuration text from indexed body fields and rebuild the Drupal search index.</dd>
+    </dl>
+  </article></div></section>
+    <section class="card" aria-labelledby="shots"><h2 id="shots">Screenshot evidence</h2><p>0 screenshot records supplied.</p><p class="muted">No screenshots were included with this run.</p></section>
+  </main><footer><div class="wrap">Generated 2026-08-26T16:30:33.117Z by the free deterministic Webhead reporting layer. Automated findings support review; they do not establish legal or WCAG conformance.</div></footer></body></html>

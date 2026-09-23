@@ -1,0 +1,23 @@
+{
+  "runId": "NTBHA-REMEDIATION-20260830-01",
+  "siteName": "North Texas Behavioral Health Authority",
+  "client": "North Texas Behavioral Health Authority",
+  "baseUrl": "https://ntbha.org/",
+  "cms": "WordPress",
+  "environment": "Production",
+  "scope": "Post-remediation accessibility and responsive regression",
+  "maxPages": 10,
+  "criticalPages": [
+    "/about-us/",
+    "/accessibility-statement/",
+    "/category/news/",
+    "/contact-us/",
+    "/events/",
+    "/maternal-mental-health/",
+    "/patient-resources-info/",
+    "/providers-procurement/",
+    "/services/bienstar-bilingual-counseling-services/"
+  ],
+  "formSubmissionAllowed": false,
+  "notes": "Public, read-only post-remediation validation. Do not authenticate or submit forms."
+}

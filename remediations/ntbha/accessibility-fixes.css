@@ -1,0 +1,45 @@
+/**
+ * NTBHA responsive and contrast remediations.
+ * Designed for a site-wide CSS snippet in WPCode Lite.
+ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip !important;
+}
+
+/* Elementor's top contact list applies negative inline margins on mobile. */
+@media (max-width: 767px) {
+  .elementor-element-2cd46df0
+    .elementor-icon-list-items.elementor-inline-items {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+}
+
+/* Remove the nine-pixel full-width overflow configured on these containers. */
+.elementor-element-3a24eb2,
+.elementor-element-92d6b5a,
+.elementor-element-21be5a4,
+.elementor-element-679db63,
+.elementor-element-c1a4e15 {
+  --margin-left: 0px !important;
+  --margin-right: 0px !important;
+}
+
+/* WCAG AA contrast for the Events page call-to-action. */
+body.page-id-2106 a[href="/all-events"] {
+  color: #fff !important;
+  background-color: #005a8d !important;
+}
+
+body.page-id-2106 a[href="/all-events"]:hover,
+body.page-id-2106 a[href="/all-events"]:focus-visible {
+  color: #fff !important;
+  background-color: #003f63 !important;
+}
+
+body.page-id-2106 a[href="/all-events"] .elementor-button-text {
+  color: inherit !important;
+}

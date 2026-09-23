@@ -1,0 +1,25 @@
+{
+  "name": "@webhead/website-qa-runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only, open-source website QA runner for the Webhead intake workflow",
+  "type": "module",
+  "bin": {
+    "webhead-qa": "./src/cli.mjs"
+  },
+  "scripts": {
+    "audit": "node ./src/cli.mjs",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.62.0"
+  },
+  "optionalDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "lighthouse": "^13.4.1"
+  },
+  "license": "UNLICENSED"
+}

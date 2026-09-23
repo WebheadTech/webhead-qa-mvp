@@ -1,0 +1,15 @@
+{
+  "runId": "HARRIS-FOUNDATION-BASELINE-20260909-01",
+  "siteName": "Harris Center Foundation",
+  "client": "The Harris Center Foundation",
+  "baseUrl": "https://www.theharriscenterfoundation.org/",
+  "cms": "Drupal",
+  "environment": "Production",
+  "scope": "Baseline accessibility, responsive, performance, and functional review",
+  "maxPages": 10,
+  "criticalPages": [
+    "/"
+  ],
+  "formSubmissionAllowed": false,
+  "notes": "Public read-only Drupal baseline. Do not authenticate, fill forms, submit forms, or modify production content."
+}

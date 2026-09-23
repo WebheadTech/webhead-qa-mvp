@@ -1,0 +1,21 @@
+{
+  "siteName": "Harris Center",
+  "client": "The Harris Center for Mental Health and IDD",
+  "baseUrl": "https://www.theharriscenter.org/",
+  "cms": "Drupal",
+  "environment": "Production",
+  "testingScope": "Baseline",
+  "criticalPages": [
+    "/",
+    "/services",
+    "/locations",
+    "/contact",
+    "/search/node?keys=crisis",
+    "/ada-508-compliance"
+  ],
+  "loginRequired": false,
+  "allowFormSubmission": false,
+  "maxPages": 10,
+  "viewports": ["desktop", "mobile"],
+  "wcagTarget": "WCAG 2.2 AA"
+}

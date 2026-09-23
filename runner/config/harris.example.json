@@ -1,0 +1,19 @@
+{
+  "runId": "HARRIS-PILOT-001",
+  "siteName": "The Harris Center",
+  "client": "The Harris Center for Mental Health and IDD",
+  "baseUrl": "https://www.theharriscenter.org/",
+  "cms": "Drupal",
+  "environment": "Production",
+  "scope": "Baseline",
+  "maxPages": 8,
+  "criticalPages": [
+    "/services",
+    "/locations",
+    "/contact",
+    "/search/node?keys=crisis",
+    "/ada-508-compliance"
+  ],
+  "formSubmissionAllowed": false,
+  "notes": "Public, read-only pilot. Do not authenticate or submit forms."
+}

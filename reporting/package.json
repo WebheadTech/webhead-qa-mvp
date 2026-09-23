@@ -1,0 +1,16 @@
+{
+  "name": "@webhead/qa-reporting",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "No-cost deterministic reporting and triage for the Webhead website QA MVP",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sample": "node cli.js --input samples/harris-baseline.json --output sample-output",
+    "verify": "npm test && npm run sample"
+  },
+  "license": "UNLICENSED"
+}

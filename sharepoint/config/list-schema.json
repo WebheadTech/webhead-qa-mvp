@@ -1,0 +1,32 @@
+{
+  "list": "Website Testing Intake",
+  "library": "Automated Website Testing",
+  "columns": [
+    {"displayName":"Site Name","canonical":"site_name","type":"text","required":true,"systemManaged":false},
+    {"displayName":"Website URL","canonical":"website_url","type":"hyperlink","required":true,"systemManaged":false},
+    {"displayName":"Client","canonical":"client","type":"text","required":true,"systemManaged":false},
+    {"displayName":"CMS","canonical":"cms","type":"choice","choices":["Drupal","WordPress","Unknown","Other"],"required":true,"systemManaged":false},
+    {"displayName":"Environment","canonical":"environment","type":"choice","choices":["Production","Staging","Development"],"required":true,"systemManaged":false},
+    {"displayName":"Sitemap URL","canonical":"sitemap_url","type":"hyperlink","required":false,"systemManaged":false},
+    {"displayName":"Testing Scope","canonical":"testing_scope","type":"choice","choices":["Baseline","Accessibility","Full QA","Release"],"required":true,"systemManaged":false},
+    {"displayName":"Critical Pages","canonical":"critical_pages","type":"multiline","required":false,"systemManaged":false},
+    {"displayName":"Login Required","canonical":"login_required","type":"boolean","required":true,"systemManaged":false},
+    {"displayName":"Credential Profile","canonical":"credential_profile","type":"text","required":false,"systemManaged":false},
+    {"displayName":"Form Submission Allowed","canonical":"form_submission_allowed","type":"choice","choices":["No","Staging Only","Approved Production"],"required":true,"systemManaged":false},
+    {"displayName":"Schedule","canonical":"schedule","type":"choice","choices":["Once","Deployment","Weekly","Monthly"],"required":true,"systemManaged":false},
+    {"displayName":"Requested Browsers","canonical":"requested_browsers","type":"multichoice","required":false,"systemManaged":false},
+    {"displayName":"Owner","canonical":"owner","type":"person","required":false,"systemManaged":false},
+    {"displayName":"Notes","canonical":"notes","type":"multiline","required":false,"systemManaged":false},
+    {"displayName":"Status","canonical":"status","type":"choice","choices":["New","Validating","Queued","Running","AI Review","Human Review","Complete","Blocked","Failed"],"required":true,"systemManaged":true},
+    {"displayName":"Run ID","canonical":"run_id","type":"text","required":false,"systemManaged":true},
+    {"displayName":"Pages Tested","canonical":"pages_tested","type":"number","required":false,"systemManaged":true},
+    {"displayName":"Critical Count","canonical":"critical_count","type":"number","required":false,"systemManaged":true},
+    {"displayName":"High Count","canonical":"high_count","type":"number","required":false,"systemManaged":true},
+    {"displayName":"Medium Count","canonical":"medium_count","type":"number","required":false,"systemManaged":true},
+    {"displayName":"Low Count","canonical":"low_count","type":"number","required":false,"systemManaged":true},
+    {"displayName":"Overall Result","canonical":"overall_result","type":"choice","choices":["Green","Amber","Red"],"required":false,"systemManaged":true},
+    {"displayName":"Report Link","canonical":"report_link","type":"hyperlink","required":false,"systemManaged":true},
+    {"displayName":"Last Run","canonical":"last_run","type":"datetime","required":false,"systemManaged":true},
+    {"displayName":"Error Message","canonical":"error_message","type":"multiline","required":false,"systemManaged":true}
+  ]
+}
