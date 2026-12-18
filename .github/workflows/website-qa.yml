@@ -15,6 +15,7 @@ on:
           - harris-foundation
           - harris-family-center
           - webhead-technologies
+          - texana-center
       max_pages:
         description: Maximum pages per site
         required: true
@@ -64,8 +65,11 @@ jobs:
             webhead-technologies)
               matrix='{"include":[{"slug":"webhead-technologies","config":"runner/config/webhead-technologies.json"}]}'
               ;;
+            texana-center)
+              matrix='{"include":[{"slug":"texana-center","config":"config/texana-center.json"}]}'
+              ;;
             all)
-              matrix='{"include":[{"slug":"harris-center","config":"config/harris.json"},{"slug":"ntbha","config":"runner/config/ntbha-remediation.json"},{"slug":"harris-foundation","config":"runner/config/harris-center-foundation.json"},{"slug":"harris-family-center","config":"runner/config/harris-family-center.json"},{"slug":"webhead-technologies","config":"runner/config/webhead-technologies.json"}]}'
+              matrix='{"include":[{"slug":"harris-center","config":"config/harris.json"},{"slug":"ntbha","config":"runner/config/ntbha-remediation.json"},{"slug":"harris-foundation","config":"runner/config/harris-center-foundation.json"},{"slug":"harris-family-center","config":"runner/config/harris-family-center.json"},{"slug":"webhead-technologies","config":"runner/config/webhead-technologies.json"},{"slug":"texana-center","config":"config/texana-center.json"}]}'
               ;;
             *)
               echo "Unsupported site selection: $REQUESTED_SITE" >&2
@@ -110,6 +114,13 @@ jobs:
           output="gha-runs/$run_id"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
           echo "output=$output" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Texana public scan configuration
+        if: matrix.slug == 'texana-center'
+        run: |
+          cat > config/texana-center.json <<'JSON'
+          {"siteName":"Texana Center","client":"Texana Center","baseUrl":"https://www.texanacenter.com/","cms":"WordPress","environment":"Production","scope":"Baseline accessibility, responsive, performance, and functional review","maxPages":10,"criticalPages":["/","/services/","/locations/","/contact/"],"formSubmissionAllowed":false}
+          JSON
 
       - name: Run read-only website QA scan
         env:
